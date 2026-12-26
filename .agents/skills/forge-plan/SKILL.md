@@ -51,7 +51,9 @@ Forge/
 │   └── assets/                 # Desktop + mobile screenshots per version (v1-*.png, v2-*.png)
 ├── case-study/
 │   └── draft.md                # Living case study updated after each phase
-└── .agents/skills/forge-plan/SKILL.md
+└── .agents/skills/
+    ├── forge-plan/SKILL.md     # Master workflow & phase runbook
+    └── forge-design-system/SKILL.md  # Created in Phase 5 (ongoing design system rules)
 ```
 
 ---
@@ -64,7 +66,7 @@ Forge/
 - **Privacy & Anonymization:** Never commit tester names, emails, or PII into `docs/` or GitHub. Label participants `P1`, `P2`, etc., and keep stranger feedback anonymous.
 - **Change & Plan Sync Rule:**
   - *Product/content change* (e.g., updating a flow or insight mid-phase): Edit the relevant `docs/0X-*.md` in place and add a 2-line entry to `docs/05-decision-log.md`. Do **not** edit `forge-plan`.
-  - *Process/workflow change* (adding/removing a phase, changing output filenames or rules): Update `.agents/skills/forge-plan/SKILL.md` immediately, add a 1-line entry to the Changelog below, and log the full "why" in `docs/05-decision-log.md`.
+  - *Process/workflow change* (adding/removing a phase, changing output filenames/rules, or adding a new workspace skill): Update `.agents/skills/forge-plan/SKILL.md` immediately, add a 1-line entry to the Changelog below, and log the full "why" in `docs/05-decision-log.md`.
 - **End-of-Phase Handoff Rule:** Whenever finalizing a phase's `.md` file, end the reply with two **live** copy-pasteable 2-line prompts grounded in that session's actual outputs and open questions:
   1. **Next Phase Chat starter prompt** (referencing the exact `.md` file path(s) to read)
   2. **Living Case Study Chat update prompt** (referencing the new `.md`, `docs/05-decision-log.md`, and any new screenshots/metrics)
@@ -104,7 +106,7 @@ Forge/
 - **Inputs:** `docs/02-product-flow.md`.
 - **Rules & Focus:**
   - **Default Stack:** Next.js (or Vite) + React + TypeScript + Tailwind + `shadcn/ui` (overriding CSS variables with custom tokens; use `taste-skill` anti-slop principles).
-  - **Token Seed First (Not Full Design System):** Define semantic colors, typography scale, spacing, radii, and visual rules in `docs/03-design-tokens.md` + token CSS before building screens.
+  - **Token Seed Only (Not Full Design System):** Override `shadcn/ui` CSS variables (semantic colors, typography scale, spacing, radii) and visual rules in `docs/03-design-tokens.md` + token CSS before building screens. Do not over-build custom design system docs yet—that happens in Phase 5 after user validation.
   - **No Auth / No DB for v1:** Use client state / `localStorage` so there is zero signup wall.
   - **Real-Browser Verification Gate:** Verify live app in a real browser on **desktop + mobile viewports** with zero console errors, clicking through the full core loop.
   - **Evidence Capture:** Save desktop + mobile screenshots to `docs/assets/v1-*.png` and log key decisions in `docs/05-decision-log.md`.
@@ -131,12 +133,14 @@ Forge/
 - **Inputs:** **Fresh chat** reading `docs/03-design-tokens.md`, `docs/04-test-results-v1.md`, and current repo code.
 - **Rules & Focus:**
   - Implement validated UX/flow fixes from Round 1 testing.
-  - Crystallize surviving UI patterns into clean, reusable token-backed components.
+  - Crystallize surviving Forge-specific UI patterns (on top of `shadcn/ui`) into clean, reusable token-backed components (`src/styles/tokens.css`, `src/components/ui/`).
+  - Create `.agents/skills/forge-design-system/SKILL.md` pointing to your tokens/components and enforcing visual/token rules; from Phase 5 onward, treat the design system as **ongoing** and use `/forge-design-system` in all UI changes.
   - **Real-Browser Verification Gate:** Verify desktop + mobile viewports, zero console errors, full core loop.
   - Capture before/after screenshots (`docs/assets/v2-*.png`) and update `docs/05-decision-log.md`.
-- **Outputs:** Updated app, crystallized components/tokens, `docs/assets/v2-*.png`, Git tag `v2-post-testing`.
+- **Outputs:** Updated app, crystallized components/tokens, `.agents/skills/forge-design-system/SKILL.md`, `docs/assets/v2-*.png`, Git tag `v2-post-testing`.
 - **Exit Criteria:**
   - [ ] Every P0/P1 issue from `04-test-results-v1.md` addressed.
+  - [ ] `.agents/skills/forge-design-system/SKILL.md` created and linked to live tokens/components.
   - [ ] Desktop + mobile verified in browser with zero console errors.
   - [ ] v2 screenshots saved and Git tag `v2-post-testing` created.
 
@@ -182,3 +186,4 @@ Forge/
 ## 6. Changelog
 - `2026-12-26`: Created initial `forge-plan` skill covering Phases 1–6, Living Case Study chat, model recommendations, repo/Git conventions, and Plan Sync rules.
 - `2026-12-26`: Added explicit Phase Start rule (a new phase starts only when a dedicated new chat is opened) and updated Status Check to distinguish "Ready to Start" vs. "In Progress".
+- `2026-12-26`: Clarified Phase 3 as `shadcn/ui` token-seed theming only, added `.agents/skills/forge-design-system/SKILL.md` creation in Phase 5 (ongoing thereafter), and added new-skill registration to the Plan Sync Rule.
