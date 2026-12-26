@@ -146,12 +146,12 @@ Forge/
 
 ### Phase 6: Public Deployment & Stranger Testing
 - **Model:** **Gemini 4 Neon (Medium)** for deploy & telemetry setup; **High** for analyzing stranger data.
-- **Inputs:** Live v2 app + `docs/04-test-results-v1.md`.
+- **Inputs:** Live v2 app, `docs/04-test-results-v1.md`, and `/forge-design-system`.
 - **Rules & Focus:**
-  - Add lightweight telemetry (core-loop completion, TTFV) and a zero-friction in-app feedback prompt (5-sec clarity or UMUX-Lite + optional 1-line comment).
-  - **Incognito Cold-Start Check:** Open the deployed URL in a fresh incognito window and verify a stranger with zero context understands what to do within 5 seconds.
-  - Deploy publicly (e.g., Vercel) and share for unmoderated stranger testing.
-  - Synthesize stranger metrics & qualitative feedback into `docs/04-test-results-public.md`.
+  - Add lightweight telemetry (core-loop completion, TTFV) and a zero-friction in-app feedback prompt (5-sec clarity or UMUX-Lite + optional 1-line comment) styled with `/forge-design-system`.
+  - Deploy publicly (e.g., Vercel).
+  - **Incognito Cold-Start Check:** Open the deployed URL in a fresh incognito window and verify a stranger with zero context understands what to do within 5 seconds before sharing the link.
+  - Share for unmoderated stranger testing and synthesize metrics & qualitative feedback into `docs/04-test-results-public.md`.
 - **Outputs:** Public live URL, `docs/04-test-results-public.md`, Git tag `v3-public`.
 - **Exit Criteria:**
   - [ ] Public URL passes incognito cold-start check on desktop & mobile.
@@ -187,3 +187,4 @@ Forge/
 - `2026-12-26`: Created initial `forge-plan` skill covering Phases 1–6, Living Case Study chat, model recommendations, repo/Git conventions, and Plan Sync rules.
 - `2026-12-26`: Added explicit Phase Start rule (a new phase starts only when a dedicated new chat is opened) and updated Status Check to distinguish "Ready to Start" vs. "In Progress".
 - `2026-12-26`: Clarified Phase 3 as `shadcn/ui` token-seed theming only, added `.agents/skills/forge-design-system/SKILL.md` creation in Phase 5 (ongoing thereafter), and added new-skill registration to the Plan Sync Rule.
+- `2026-12-26`: Fixed Phase 6 deploy-before-incognito order and linked `/forge-design-system` in Phase 6 inputs.
